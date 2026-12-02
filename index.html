@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4EF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111318">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<title>Test — Futur simple & futur proche (Francés 4º ESO)</title>
+<style>
+  :root{
+    --bg:#F6F4EF; --card:#FFFFFF; --ink:#1A1C22; --muted:#5C6270; --line:#E2DED4;
+    --accent:#1F53D6; --accent-ink:#FFFFFF; --accent-soft:#E7EDFC; --fp:#C2410C;
+    --ok:#0E7A3D; --ok-bg:#E9F6EE; --bad:#C0322B; --bad-bg:#FBEAE9; --warn:#7A5600; --warn-bg:#FBF3DF;
+    --shadow:0 1px 2px rgba(20,22,30,.06),0 8px 24px rgba(20,22,30,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#111318; --card:#191C23; --ink:#E8EAF0; --muted:#9AA1B0; --line:#2A2E38;
+      --accent:#6B93FF; --accent-ink:#0B1220; --accent-soft:#1E2740; --fp:#F0824F;
+      --ok:#4FD08A; --ok-bg:#12271B; --bad:#F0716C; --bad-bg:#2B1514; --warn:#E3B45C; --warn-bg:#2A2110;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:730px;margin:0 auto;padding:28px 20px 90px}
+  h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:1.02rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 26px 22px;box-shadow:var(--shadow)}
+  @media (max-width:520px){.card{padding:18px 16px 16px;border-radius:14px}}
+  .chip{display:inline-flex;align-items:center;font-size:.78rem;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);
+    border-radius:999px;padding:4px 12px}
+  .chip.fp{background:var(--fp)}
+  .chip.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .counter{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+  .xbtn{font:inherit;background:transparent;border:0;color:var(--muted);cursor:pointer;
+    font-size:1.05rem;line-height:1;padding:6px 9px;border-radius:8px}
+  .xbtn:hover{color:var(--bad)}
+  .xbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .sentence{font-size:1.45rem;line-height:2.5;margin:8px 0 18px}
+  @media (max-width:520px){.sentence{font-size:1.22rem}}
+  input.blank{font:inherit;color:var(--ink);width:13ch;text-align:center;
+    background:transparent;border:0;border-bottom:3px solid var(--line);
+    padding:0 .25em .1em;border-radius:0;transition:border-color .15s}
+  @media (max-width:520px){input.blank{width:10ch}}
+  input.blank:focus{outline:none;border-bottom-color:var(--accent)}
+  input.blank:disabled{opacity:.55;border-bottom-style:dashed}
+  input.blank::placeholder{color:var(--muted)}
+  .accents{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .accents button{font:inherit;font-size:1rem;min-width:2.4em;padding:.3em .1em;
+    background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;cursor:pointer}
+  .accents button:hover{border-color:var(--accent);color:var(--accent)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{font:inherit;font-weight:650;font-size:1.02rem;border-radius:12px;cursor:pointer;
+    padding:11px 20px;border:1px solid transparent;transition:filter .12s, transform .12s}
+  .btn.primary{background:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--muted)}
+  .btn:focus-visible,.accents button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .hint{color:var(--muted);font-size:.86rem;margin-top:10px}
+  .feedback{margin:14px 0 2px;padding:12px 16px;border-radius:12px;font-size:1.05rem;line-height:1.5}
+  .feedback.ok{background:var(--ok-bg);color:var(--ok)}
+  .feedback.bad{background:var(--bad-bg);color:var(--bad)}
+  .feedback.near{background:var(--warn-bg);color:var(--warn)}
+  .feedback .ans{font-weight:700}
+  .feedback .note{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+  .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin:14px 0 18px}
+  .fill{height:100%;width:0%;background:var(--accent);border-radius:999px;transition:width .25s}
+  .shake{animation:shake .32s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  @media (prefers-reduced-motion: reduce){.shake{animation:none}.fill{transition:none}}
+  ol.rules{padding-left:20px;margin:14px 0}
+  ol.rules li{margin:7px 0}
+  details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:20px 0}
+  summary{cursor:pointer;font-weight:650}
+  .roots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 22px;margin:12px 0 4px}
+  .roots div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:3px 0;font-size:.98rem}
+  .roots b{font-variant-numeric:tabular-nums;color:var(--accent)}
+  .box{background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.98rem}
+  .box p{margin:4px 0}
+  .score{font-size:3rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:6px 0 2px;
+    font-variant-numeric:tabular-nums}
+  .score small{font-size:1.3rem;color:var(--muted);font-weight:600}
+  .tally{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+  .tally .chip{font-size:.85rem;text-transform:none;letter-spacing:0}
+  .tally .ok{background:var(--ok-bg);color:var(--ok)}
+  .tally .near{background:var(--warn-bg);color:var(--warn)}
+  .tally .bad{background:var(--bad-bg);color:var(--bad)}
+  .msg{margin:8px 0 18px}
+  .item{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+  .item .s{font-size:1.06rem;margin:6px 0 4px}
+  .item .s b{color:var(--accent)}
+  .item .meta{color:var(--muted);font-size:.92rem}
+  .item .chip{margin-right:6px}
+  footer{color:var(--muted);text-align:center;font-size:.88rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== PANTALLA DE INICIO ===== -->
+  <section id="scr-start">
+    <div class="card">
+      <h1>Futur simple &amp; futur proche</h1>
+      <p class="sub">Test escrito de conjugación · Francés 4º ESO</p>
+
+      <ol class="rules">
+        <li>Escribe la forma correcta del verbo que va <b>entre paréntesis</b>. Nada de elegir opciones: se escribe ✍️</li>
+        <li>En el <b>futur proche</b> escribe las dos palabras: <i>aller</i> conjugado + infinitivo (<b>vais manger</b>).</li>
+        <li>Los acentos cuentan: si solo te falla un acento, te aviso y te lo cuento como «casi» ✏️.</li>
+        <li>Si no sabes una, pulsa <b>«No lo sé»</b>: te enseño la respuesta y la repites al final.</li>
+        <li>Puedes escribir los acentos con los botones de debajo (<b>é è à ç…</b>).</li>
+      </ol>
+
+      <div class="row">
+        <button class="btn primary" id="btn-quick">▶ Test rápido · 30 preguntas</button>
+        <button class="btn ghost" id="btn-full">Test completo · 96 preguntas</button>
+      </div>
+      <p class="hint">El rápido trae siempre los <b>17 irregulares del examen</b> + 5 de futur proche + 8 variadas (30 en total); el completo, las 96. Pulsa <b>Enter</b> para comprobar y avanzar; <b>✕</b> o <b>Esc</b> para salir cuando quieras.</p>
+
+      <details>
+        <summary>📘 Chuleta: las raíces del futur simple (mírala antes de empezar)</summary>
+        <div class="roots">
+          <div>lire <b>lir-</b></div><div>prendre <b>prendr-</b></div>
+          <div>mettre <b>mettr-</b></div><div>ouvrir <b>ouvrir-</b></div>
+          <div>partir <b>partir-</b></div><div>venir <b>viendr-</b></div>
+          <div>être <b>ser-</b></div><div>aller <b>ir-</b></div>
+          <div>devoir <b>devr-</b></div><div>tenir <b>tiendr-</b></div>
+          <div>vouloir <b>voudr-</b></div><div>pouvoir <b>pourr-</b></div>
+          <div>savoir <b>saur-</b></div><div>avoir <b>aur-</b></div>
+          <div>faire <b>fer-</b></div><div>dire <b>dir-</b></div>
+          <div>voir <b>verr-</b></div>
+          <div>écrire <b>écrir-</b></div><div>boire <b>boir-</b></div>
+          <div>recevoir <b>recevr-</b></div><div>envoyer <b>enverr-</b></div>
+          <div>falloir <b>faudr-</b></div><div>pleuvoir <b>pleuvr-</b></div>
+          <div>appeler <b>appeller-</b></div><div>acheter <b>achèter-</b></div>
+          <div>se lever <b>lèver-</b> (me lèverai)</div>
+        </div>
+        <div class="box">
+          <p><b>Terminaciones (para TODOS los verbos):</b> -ai, -as, -a, -ons, -ez, -ont</p>
+          <p><b>Verbos regulares:</b> -er y -ir → raíz = infinitivo (parler → parler-); -re → se quita la <b>e</b> (attendre → attendr-)</p>
+          <p><b>Futur proche:</b> <i>aller</i> au présent (vais, vas, va, allons, allez, vont) + infinitivo → <i>je vais manger</i>. ¡El segundo verbo NUNCA se conjuga!</p>
+          <p><b>Truco:</b> casi todos los irregulares salen del infinitivo (voir → verr-, pouvoir → pourr-, ouvrir → ouvrir-). Los raros de verdad: être → <b>ser-</b>, aller → <b>ir-</b>, faire → <b>fer-</b>.</p>
+          <p><b>Tramposos:</b> envoyer → <b>j'enverrai</b> · il y a → <b>il y aura</b> · appeler → <b>j'appellerai</b> · acheter → <b>j'achèterai</b> · se lever → <b>je me lèverai</b>.</p>
+        </div>
+      </details>
+    </div>
+    <footer>Test de repaso · Futur simple & futur proche — ¡suerte en el examen! 🍀</footer>
+  </section>
+
+  <!-- ===== TEST ===== -->
+  <section id="scr-quiz" hidden>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="card" id="qcard">
+      <div class="qhead">
+        <span class="chip" id="mode-chip">Futur simple</span>
+        <span style="display:flex;align-items:center;gap:2px">
+          <span class="counter" id="counter">1 / 30</span>
+          <button id="btn-quit" class="xbtn" title="Salir y ver resultados (Esc)">✕</button>
+        </span>
+      </div>
+      <p class="sentence" id="sentence"></p>
+      <div class="accents" id="accents"></div>
+      <div class="feedback" id="feedback" hidden></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn primary" id="btn-main">Comprobar</button>
+        <button class="btn ghost" id="btn-idk">No lo sé</button>
+      </div>
+      <p class="hint" id="key-hint">Pulsa <b>Enter</b> para comprobar · los acentos cuentan (é ≠ e)</p>
+    </div>
+  </section>
+
+  <!-- ===== RESULTADOS ===== -->
+  <section id="scr-results" hidden>
+    <div class="card">
+      <h1 id="res-title">Resultados</h1>
+      <div class="score" id="res-score">0<small> / 0</small></div>
+      <div class="tally" id="res-tally"></div>
+      <p class="msg" id="res-msg"></p>
+      <div id="res-list"></div>
+      <div class="row" style="margin-top:20px">
+        <button class="btn primary" id="btn-retry"></button>
+        <button class="btn ghost" id="btn-home">Volver al inicio</button>
+      </div>
+    </div>
+    <footer>Test de repaso · Futur simple & futur proche — ¡suerte en el examen! 🍀</footer>
+  </section>
+
+</div>
+<noscript><p style="text-align:center">Este test necesita JavaScript activado.</p></noscript>
+<script>
+'use strict';
+/* ---------- Banco de preguntas ----------
+   m: 'fs' (futur simple) | 'fp' (futur proche) · core: los 17 irregulares del examen
+   pre/post: frase alrededor del hueco · a: respuestas aceptadas · note: pista si fallas */
+const QUESTIONS=[
+// — FUTUR SIMPLE · los 17 irregulares (core) —
+{m:'fs',core:1,pre:'Ce soir, je',post:'(lire) un roman policier.',a:['lirai'],note:'lire → lir-'},
+{m:'fs',core:1,pre:'Nous',post:'(prendre) le bus de huit heures.',a:['prendrons'],note:'prendre → prendr-'},
+{m:'fs',core:1,pre:'Tu',post:'(mettre) ton manteau : il fera froid.',a:['mettras'],note:'mettre → mettr- (¡doble t!)'},
+{m:'fs',core:1,pre:'On',post:'(ouvrir) les cadeaux après le dîner.',a:['ouvrira'],note:'ouvrir → ouvrir- (raíz = infinitivo)'},
+{m:'fs',core:1,pre:'Ils',post:'(partir) en vacances en juillet.',a:['partiront'],note:'partir → partir- (raíz = infinitivo)'},
+{m:'fs',core:1,pre:'Mes cousins',post:'(venir) demain.',a:['viendront'],note:'venir → viendr-'},
+{m:'fs',core:1,pre:"L'année prochaine, je",post:'(être) au lycée.',a:['serai'],note:'être → ser-'},
+{m:'fs',core:1,pre:'Tu',post:'(aller) au cinéma avec nous ?',a:['iras'],note:'aller → ir-'},
+{m:'fs',core:1,pre:'Je',post:'(devoir) étudier ce week-end.',a:['devrai'],note:'devoir → devr-'},
+{m:'fs',core:1,pre:'Elle',post:'(tenir) la main de sa petite sœur.',a:['tiendra'],note:'tenir → tiendr- (como venir)'},
+{m:'fs',core:1,pre:'Vous',post:'(vouloir) visiter le musée ?',a:['voudrez'],note:'vouloir → voudr-'},
+{m:'fs',core:1,pre:'Ils',post:'(pouvoir) sortir ce soir.',a:['pourront'],note:'pouvoir → pourr-'},
+{m:'fs',core:1,pre:'Tu',post:'(savoir) nager très bientôt.',a:['sauras'],note:'savoir → saur-'},
+{m:'fs',core:1,pre:'Nous',post:'(avoir) une bonne note.',a:['aurons'],note:'avoir → aur-'},
+{m:'fs',core:1,pre:'Ce week-end, je',post:'(faire) du sport.',a:['ferai'],note:'faire → fer-'},
+{m:'fs',core:1,pre:'Elle',post:'(dire) la vérité au professeur.',a:['dira'],note:'dire → dir-'},
+{m:'fs',core:1,pre:'Nous',post:'(voir) nos amis samedi soir.',a:['verrons'],note:'voir → verr-'},
+// — FUTUR SIMPLE · irregulares de refuerzo (otras personas) —
+{m:'fs',pre:'Ils',post:'(être) à la plage.',a:['seront'],note:'être → ser-'},
+{m:'fs',pre:'Vous',post:'(aller) en France cet été.',a:['irez'],note:'aller → ir-'},
+{m:'fs',pre:'Tu',post:'(avoir) dix-sept ans le mois prochain.',a:['auras'],note:'avoir → aur-'},
+{m:'fs',pre:'Vous',post:'(faire) un gâteau ?',a:['ferez'],note:'faire → fer-'},
+{m:'fs',pre:'Je',post:'(voir) mes grands-parents dimanche.',a:['verrai'],note:'voir → verr-'},
+{m:'fs',pre:'Nous',post:'(venir) à la fête.',a:['viendrons'],note:'venir → viendr-'},
+{m:'fs',pre:'Tu',post:'(prendre) le petit-déjeuner à huit heures.',a:['prendras'],note:'prendre → prendr-'},
+{m:'fs',pre:'Ils',post:'(lire) ce livre en classe.',a:['liront'],note:'lire → lir-'},
+{m:'fs',pre:'Demain, vous',post:'(être) en retard !',a:['serez'],note:'être → ser-'},
+{m:'fs',pre:"L'été prochain, j'",post:'(aller) en Italie.',a:['irai'],note:'aller → ir-'},
+{m:'fs',pre:'Ils',post:'(avoir) une bonne note au bac.',a:['auront'],note:'avoir → aur-'},
+{m:'fs',pre:'Ils',post:'(faire) un voyage en Espagne.',a:['feront'],note:'faire → fer-'},
+{m:'fs',pre:'Vous',post:'(dire) la vérité à vos parents ?',a:['direz'],note:'dire → dir-'},
+{m:'fs',pre:'Tu',post:'(lire) le journal du dimanche.',a:['liras'],note:'lire → lir-'},
+{m:'fs',pre:'Elle',post:'(prendre) le train de 16 heures.',a:['prendra'],note:'prendre → prendr-'},
+{m:'fs',pre:'Nous',post:'(partir) à midi.',a:['partirons'],note:'partir → partir- (raíz = infinitivo)'},
+{m:'fs',pre:'Un jour, je',post:'(vouloir) visiter le Louvre.',a:['voudrai'],note:'vouloir → voudr-'},
+{m:'fs',pre:'Vous',post:"(pouvoir) m'aider, s'il vous plaît ?",a:['pourrez'],note:'pouvoir → pourr-'},
+{m:'fs',pre:'Vendredi, nous',post:'(savoir) les résultats du concours.',a:['saurons'],note:'savoir → saur-'},
+{m:'fs',pre:"Dans cinq minutes, j'",post:'(ouvrir) la fenêtre.',a:['ouvrirai'],note:'ouvrir → ouvrir- (raíz = infinitivo)'},
+{m:'fs',pre:'Ce soir, vous',post:'(mettre) la table.',a:['mettrez'],note:'mettre → mettr- (¡doble t!)'},
+{m:'fs',pre:"Ce week-end, j'",post:"(écrire) une lettre au Père Noël.",a:['écrirai'],note:'écrire → écrir-'},
+{m:'fs',pre:'Ce soir, on',post:'(boire) un chocolat chaud.',a:['boira'],note:'boire → boir-'},
+{m:'fs',pre:'Demain, tu',post:'(recevoir) un colis.',a:['recevras'],note:'recevoir → recevr-'},
+{m:'fs',pre:"Ce soir, j'",post:'(envoyer) un message à Léa.',a:['enverrai'],note:'envoyer → enverr- (¡no «envoyer-»!)'},
+{m:'fs',pre:'Pour réussir, il',post:'(falloir) travailler.',a:['faudra'],note:'falloir → faudr- (solo «il»)'},
+{m:'fs',pre:'Demain, il',post:'(pleuvoir) toute la journée.',a:['pleuvra'],note:'pleuvoir → pleuvr- («il pleuvra»)'},
+{m:'fs',pre:'Demain, il',post:'(y avoir) un contrôle de maths.',a:['y aura'],note:'avoir → aur-: il y a → il y aura'},
+{m:'fs',pre:'Demain, je',post:'(se lever) à sept heures.',a:['me lèverai'],note:'se lever: me + lèver- (è) + -ai'},
+{m:'fs',pre:'Ce soir, tu',post:'(se coucher) tard.',a:['te coucheras'],note:'se coucher: te + coucher- (regular) + -as'},
+// — FUTUR SIMPLE · regulares —
+{m:'fs',pre:'Nous',post:'(parler) français en classe.',a:['parlerons'],note:'-er: raíz = infinitivo (parler-)'},
+{m:'fs',pre:'Ce soir, je',post:'(manger) une pizza.',a:['mangerai'],note:'-er: raíz = infinitivo (manger-)'},
+{m:'fs',pre:'Ils',post:'(jouer) au football demain.',a:['joueront'],note:'-er: raíz = infinitivo (jouer-)'},
+{m:'fs',pre:'Elle',post:'(arriver) à midi.',a:['arrivera'],note:'-er: raíz = infinitivo (arriver-)'},
+{m:'fs',pre:'Tu',post:'(écouter) la nouvelle chanson.',a:['écouteras'],note:'-er: raíz = infinitivo (écouter-)'},
+{m:'fs',pre:'Vous',post:"(réviser) avant l'examen.",a:['réviserez'],note:'-er: raíz = infinitivo (réviser-)'},
+{m:'fs',pre:'Tu',post:'(finir) tes devoirs vite.',a:['finiras'],note:'-ir: raíz = infinitivo (finir-)'},
+{m:'fs',pre:'Je',post:"(choisir) mes options l'année prochaine.",a:['choisirai'],note:'-ir: raíz = infinitivo (choisir-)'},
+{m:'fs',pre:'Nous',post:'(attendre) le train.',a:['attendrons'],note:'-re: se quita la e (attendr-)'},
+{m:'fs',pre:'Il',post:'(répondre) à ton message.',a:['répondra'],note:'-re: se quita la e (répondr-)'},
+{m:'fs',pre:'Elle',post:'(réussir) son examen.',a:['réussira'],note:'-ir: raíz = infinitivo (réussir-)'},
+{m:'fs',pre:'Je',post:'(rendre) les livres à la bibliothèque.',a:['rendrai'],note:'-re: se quita la e (rendr-)'},
+{m:'fs',pre:'Samedi, je',post:'(travailler) avec mon père.',a:['travaillerai'],note:'-er: raíz = infinitivo (travailler-)'},
+{m:'fs',pre:"L'année prochaine, nous",post:'(habiter) à Madrid.',a:['habiterons'],note:'-er: raíz = infinitivo (habiter-)'},
+{m:'fs',pre:'Ce soir, tu',post:'(regarder) la télé.',a:['regarderas'],note:'-er: raíz = infinitivo (regarder-)'},
+{m:'fs',pre:'À la fête, ils',post:"(danser) jusqu'à minuit.",a:['danseront'],note:'-er: raíz = infinitivo (danser-)'},
+{m:'fs',pre:'Elle',post:'(préférer) manger à la cantine.',a:['préférera'],note:'-er: raíz = infinitivo (préférer-)'},
+{m:'fs',pre:'Ce soir, je',post:'(dormir) huit heures.',a:['dormirai'],note:'dormir → dormir- (raíz = infinitivo)'},
+{m:'fs',pre:'Encore une fois, tu',post:'(perdre) tes clés !',a:['perdras'],note:'-re: se quita la e (perdr-)'},
+{m:'fs',pre:"Ce soir, j'",post:'(appeler) ma grand-mère.',a:['appellerai'],note:'BONUS: appeler → appeller- (¡doble l!)'},
+{m:'fs',pre:'Le mois prochain, tu',post:'(acheter) un nouveau vélo.',a:['achèteras'],note:'BONUS: acheter → achèter- (¡ojo a la è!)'},
+// — FUTUR PROCHE —
+{m:'fp',pre:'Ce soir, on',post:'(regarder) un film.',a:['va regarder'],note:'aller au présent + infinitivo'},
+{m:'fp',pre:'Tu',post:'(faire) tes devoirs après le dîner.',a:['vas faire'],note:'aller au présent + infinitivo'},
+{m:'fp',pre:'Demain matin, il',post:'(se lever) tôt.',a:['va se lever'],note:'aller + infinitivo: va se lever (el pronombre va delante del infinitivo)'},
+{m:'fp',pre:'Nous',post:'(dormir) chez notre grand-mère ce week-end.',a:['allons dormir'],note:'aller au présent + infinitivo'},
+{m:'fp',pre:'Vous',post:'(visiter) le musée dimanche ?',a:['allez visiter'],note:'aller au présent + infinitivo'},
+{m:'fp',pre:'Mes parents',post:'(venir) me chercher à cinq heures.',a:['vont venir'],note:'aller au présent + infinitivo (venir no se conjuga)'},
+{m:'fp',pre:'Je',post:'(parler) au professeur cet après-midi.',a:['vais parler'],note:'aller au présent + infinitivo'},
+{m:'fp',pre:'Elle',post:'(prendre) le train de 18 heures.',a:['va prendre'],note:'aller au présent + infinitivo (prendre no se conjuga)'},
+{m:'fp',pre:'Tu',post:'(écrire) un message à Paul ?',a:['vas écrire'],note:'aller au présent + infinitivo'},
+{m:'fp',pre:'Demain, je',post:'(se réveiller) à sept heures.',a:['vais me réveiller'],note:'con pronombre: vais ME réveiller'},
+{m:'fp',pre:'Demain, je',post:'(lire) le dernier chapitre du livre.',a:['vais lire'],note:'aller au présent + infinitivo'},
+{m:'fp',pre:'Il pleut : tu',post:'(prendre) ton parapluie.',a:['vas prendre'],note:'aller + infinitivo (prendre queda igual)'},
+{m:'fp',pre:'Il fait froid : il',post:'(mettre) son manteau.',a:['va mettre'],note:'aller + infinitivo (mettre queda igual)'},
+{m:'fp',pre:'Après le dîner, nous',post:'(ouvrir) les cadeaux.',a:['allons ouvrir'],note:'aller au présent + infinitivo'},
+{m:'fp',pre:'À cinq heures, elles',post:'(partir) de la gare.',a:['vont partir'],note:'aller + infinitivo (partir queda igual)'},
+{m:'fp',pre:'Vous',post:'(venir) à la fête samedi ?',a:['allez venir'],note:'aller + infinitivo (venir queda igual)'},
+{m:'fp',pre:'Demain, il',post:'(être) en retard.',a:['va être'],note:'aller + infinitivo (être queda igual)'},
+{m:'fp',pre:'Cet après-midi, je',post:'(aller) au supermarché.',a:['vais aller'],note:'¡trampa!: je vais ALLER — el 2º verbo queda en infinitivo'},
+{m:'fp',pre:'Ce soir, vous',post:'(devoir) réviser.',a:['allez devoir'],note:'aller + infinitivo (devoir queda igual)'},
+{m:'fp',pre:'Ils',post:'(vouloir) participer au concours.',a:['vont vouloir'],note:'aller + infinitivo (vouloir queda igual)'},
+{m:'fp',pre:"Aujourd'hui, on",post:'(pouvoir) finir tôt.',a:['va pouvoir'],note:'aller + infinitivo (pouvoir queda igual)'},
+{m:'fp',pre:'Demain, tu',post:'(savoir) la vérité.',a:['vas savoir'],note:'aller + infinitivo (savoir queda igual)'},
+{m:'fp',pre:'Ce soir, nous',post:'(avoir) des invités.',a:['allons avoir'],note:'aller + infinitivo (avoir queda igual)'},
+{m:'fp',pre:'Dimanche, nous',post:'(faire) un gâteau.',a:['allons faire'],note:'aller + infinitivo (faire queda igual)'},
+{m:'fp',pre:'Après le dîner, il',post:'(dire) au revoir à tout le monde.',a:['va dire'],note:'aller + infinitivo (dire queda igual)'},
+{m:'fp',pre:'Ce soir, je',post:'(voir) Marie.',a:['vais voir'],note:'aller + infinitivo (voir queda igual)'},
+{m:'fp',pre:'Ce soir, mon frère ne',post:'(manger) pas de desserts.',a:['va manger'],note:'la negación rodea el hueco: ne [va manger] pas'},
+{m:'fp',pre:"S'il fait beau, nous",post:'(se promener) au parc.',a:['allons nous promener'],note:'con pronombre: allons NOUS promener'}
+];
+
+const ACCENT_CHARS=['é','è','ê','à','â','ç','î','ï','ô','ù','û','«','»'];
+const $=s=>document.querySelector(s);
+const scr={start:$('#scr-start'),quiz:$('#scr-quiz'),results:$('#scr-results')};
+const el={chip:$('#mode-chip'),counter:$('#counter'),sentence:$('#sentence'),fill:$('#fill'),
+  feedback:$('#feedback'),main:$('#btn-main'),idk:$('#btn-idk'),accents:$('#accents'),qcard:$('#qcard')};
+
+let round=[],idx=0,phase='input',review=[];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function show(name){for(const k in scr)scr[k].hidden=(k!==name);window.scrollTo(0,0);}
+
+function norm(s){return s.trim().toLowerCase().replace(/[’‘`]/g,"'")
+  .replace(/[.,!?;:]/g,'').replace(/\s+/g,' ');}
+function stripAcc(s){return norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'')
+  .replace(/œ/g,'oe').replace(/æ/g,'ae');}
+
+function quickList(){
+  const core=QUESTIONS.filter(q=>q.core);
+  const fp=shuffle(QUESTIONS.filter(q=>q.m==='fp')).slice(0,5);
+  const rest=shuffle(QUESTIONS.filter(q=>!q.core&&q.m!=='fp')).slice(0,8);
+  return core.concat(fp,rest);
+}
+function startRound(list){
+  round=shuffle(list.slice());idx=0;review=[];
+  show('quiz');render();
+}
+function render(){
+  const q=round[idx];phase='input';
+  el.chip.textContent=q.m==='fp'?'Futur proche':'Futur simple';
+  el.chip.classList.toggle('fp',q.m==='fp');
+  el.counter.textContent=(idx+1)+' / '+round.length;
+  el.fill.style.width=(idx/round.length*100)+'%';
+  el.sentence.innerHTML='';
+  el.sentence.append(
+    document.createTextNode(q.pre+' '),
+    Object.assign(document.createElement('input'),{
+      className:'blank',type:'text',id:'blank',autocomplete:'off',autocapitalize:'off',
+      autocorrect:'off',spellcheck:'false',placeholder:'…',lang:'fr'}),
+    document.createTextNode(' '+q.post));
+  el.feedback.hidden=true;el.main.textContent='Comprobar';el.idk.hidden=false;
+  const inp=$('#blank');inp.value='';
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();mainAction();}});
+  inp.focus();
+}
+function grade(q,val){
+  const n=norm(val);
+  if(q.a.some(x=>norm(x)===n))return'ok';
+  if(q.a.some(x=>stripAcc(x)===stripAcc(n)))return'near';
+  return'bad';
+}
+function check(skip){
+  const q=round[idx],inp=$('#blank');
+  let val=skip?'':inp.value;
+  if(!skip&&!norm(val)){ // vacío: aviso, no cuenta
+    el.qcard.classList.remove('shake');void el.qcard.offsetWidth;el.qcard.classList.add('shake');
+    inp.focus();return;
+  }
+  const st=skip?'bad':grade(q,val);
+  review.push({q,val,st});
+  el.fill.style.width=((idx+1)/round.length*100)+'%';
+  const correct=q.a[0];
+  let html='',cls=st;
+  if(st==='ok')html='✔ <span class="ans">¡Correcto!</span>';
+  else if(st==='near')html='✏️ Casi — solo fallan los acentos. Correcta: <span class="ans">'+correct+'</span>';
+  else html=(skip?'✗ Sin problema, ahora ya lo sabes 🙂':'✗ Incorrecto')+'. Correcta: <span class="ans">'+correct+'</span>'+
+    (skip?'':' · escribiste: «'+val+'»');
+  html+='<span class="note">'+q.note+'</span>';
+  el.feedback.className='feedback '+cls;el.feedback.innerHTML=html;el.feedback.hidden=false;
+  inp.disabled=true;phase='checked';el.main.textContent='Siguiente →';el.idk.hidden=true;el.main.focus();
+}
+function mainAction(){phase==='input'?check(false):next();}
+function next(){idx++;idx>=round.length?showResults():render();}
+
+function showResults(){
+  show('results');
+  const total=review.length,ok=review.filter(r=>r.st==='ok').length,
+        near=review.filter(r=>r.st==='near').length,bad=review.filter(r=>r.st==='bad').length;
+  $('#res-score').innerHTML=ok+'<small> / '+total+'</small>';
+  $('#res-tally').innerHTML=
+    '<span class="chip ok">✔ '+ok+' perfectas</span>'+
+    (near?'<span class="chip near">✏️ '+near+' casi (acentos)</span>':'')+
+    (bad?'<span class="chip bad">✗ '+bad+' falladas</span>':'');
+  const pct=ok/total*100;
+  const msg=bad===0&&near===0?'🎉 ¡Perfecto! Estás lista/o para el examen.':
+    pct>=85?'Muy bien 👏 — repasa las falladas y a por otra.':
+    pct>=60?'Bien, pero repasa la chuleta y repite las falladas.':
+    'Repasa la chuleta de raíces y vuelve a intentarlo, poco a poco.';
+  $('#res-msg').textContent=(review.length<round.length?'Te fuiste en la pregunta '+(review.length+1)+' de '+round.length+'. ':'')+msg;
+  const list=$('#res-list');list.innerHTML='';
+  const pend=review.filter(r=>r.st!=='ok');
+  if(pend.length){
+    const h=document.createElement('p');h.innerHTML='<b>Para repasar:</b>';list.append(h);
+    for(const r of pend){
+      const d=document.createElement('div');d.className='item';
+      const tag=r.st==='near'?'✏️ casi (acentos)':'✗ fallada';
+      d.innerHTML='<span class="chip '+(r.q.m==='fp'?'fp':'')+'">'+(r.q.m==='fp'?'Futur proche':'Futur simple')+'</span>'+
+        '<span class="meta">'+tag+'</span>'+
+        '<p class="s">'+r.q.pre+' <b>'+r.q.a[0]+'</b> '+r.q.post+'</p>'+
+        '<p class="meta">Escribiste: «'+(r.val.trim()||'(nada)')+'» · '+r.q.note+'</p>';
+      list.append(d);
+    }
+  }
+  const retry=$('#btn-retry');
+  if(pend.length){retry.hidden=false;retry.textContent='Repasar las '+pend.length+' falladas';}
+  else retry.hidden=true;
+  retry.onclick=()=>startRound(pend.map(r=>r.q));
+}
+$('#btn-home').onclick=()=>show('start');
+$('#btn-quick').onclick=()=>startRound(quickList());
+$('#btn-full').onclick=()=>startRound(QUESTIONS);
+el.main.onclick=mainAction;
+el.idk.onclick=()=>check(true);
+const quitAction=()=>review.length?showResults():show('start');
+$('#btn-quit').onclick=quitAction;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!scr.quiz.hidden){quitAction();return;}
+  if(e.key!=='Enter'||scr.quiz.hidden)return;
+  if(e.target===el.idk||e.target.id==='btn-quit')return;
+  if(e.target===el.main){return;} // el botón ya dispara mainAction
+  if(e.target!==$('#blank')){e.preventDefault();mainAction();}
+});
+// botones de acentos
+ACCENT_CHARS.forEach(ch=>{
+  const b=document.createElement('button');b.type='button';b.textContent=ch;
+  b.onclick=()=>{
+    const inp=$('#blank');if(!inp||inp.disabled)return;
+    const s=inp.selectionStart??inp.value.length,e2=inp.selectionEnd??s;
+    inp.value=inp.value.slice(0,s)+ch+inp.value.slice(e2);
+    inp.selectionStart=inp.selectionEnd=s+1;inp.focus();
+  };
+  el.accents.append(b);
+});
+</script>
+<script>
+  // PWA: registrar el service worker para que la app
+  // funcione también sin conexión (instituto, bus, avión…)
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
+</body>
+</html>
